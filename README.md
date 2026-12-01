@@ -23,8 +23,8 @@ The keymap is `config/bs_lp_60.keymap`, and the layer diagrams are in its commen
 |---|---|---|
 | Base | Normal typing | default |
 | Function | F1 to F12, arrows, Home/End, PgUp/PgDn, Insert, Print Screen | hold `Fn` (second from the right on the bottom row) or `Caps`; double-tap to toggle |
-| Control | Brightness, volume, mute, media keys | hold `Fn`, then hold the rightmost bottom key |
-| System | Bluetooth profiles | hold `Fn`, then hold the bottom-row key where Right Gui is |
+| Control | Brightness, volume, mute, media keys | hold `Fn`, then hold the rightmost bottom key (momentary) |
+| System | Bluetooth profiles | hold `Fn`, then hold the bottom-row key where Right Gui is (momentary) |
 
 The top-left key on every non-base layer returns to Base. Right Shift turns Backspace into Delete, and `Caps` into Caps Lock.
 

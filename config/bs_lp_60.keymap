@@ -30,26 +30,12 @@
     };
 
     behaviors {
-        // Layer keys: hold for the layer while pressed, double-tap to toggle it on and off.
+        // Function layer key: hold for the layer while pressed, double-tap to toggle it on and off.
         func_layer_tapdace: func_layer_tapdace {
             compatible = "zmk,behavior-tap-dance";
             label = "FUNC_LAYER_TAPDACE";
             #binding-cells = <0>;
             bindings = <&mo 1>, <&tog 1>;
-        };
-
-        ctrl_layer_tapdace: ctrl_layer_tapdace {
-            compatible = "zmk,behavior-tap-dance";
-            label = "CTRL_LAYER_TAPDACE";
-            #binding-cells = <0>;
-            bindings = <&mo 2>, <&tog 2>;
-        };
-
-        sys_layer_tapdace: sys_layer_tapdace {
-            compatible = "zmk,behavior-tap-dance";
-            label = "SYS_LAYER_TAPDACE";
-            #binding-cells = <0>;
-            bindings = <&mo 3>, <&tog 3>;
         };
 
         // Right Shift turns Backspace into Delete, and the Caps/Fn key into Caps Lock.
@@ -105,7 +91,7 @@
             // |  __   |  __   |  __   |  __   |  Ins  |  __   |  __   |  __   |  __   |   ~   |  __   |  __   |
             // |  __   |  __   |  __   |  __   | PrtSc |  Sys  |  __   | Ctrl  |
             // -----------------------------------------------------------------------------------------------------------------
-            // __ passes the key through to the Base layer. Sys and Ctrl: hold to use that layer, double-tap to toggle it.
+            // __ passes the key through to the Base layer. Sys and Ctrl: hold to use that layer (momentary).
             // Reach this layer with Fn or Caps/Fn; Base (top-left) returns to the Base layer.
 
             label = "Function";
@@ -114,7 +100,7 @@
 &trans  &kp HOME  &kp UP    &kp END    &trans      &trans  &trans    &trans         &trans       &trans     &trans     &trans              &trans   &trans
 &trans  &kp LEFT  &kp DOWN  &kp RIGHT  &trans      &trans  &kp HOME  &kp PAGE_DOWN  &kp PAGE_UP  &kp END    &trans     &kp GRAVE                    &trans
 &trans  &trans    &trans    &trans     &kp INSERT  &trans  &trans    &trans         &trans       &kp TILDE  &trans                                  &trans
-&trans  &trans              &trans                         &trans                                           &kp PSCRN  &sys_layer_tapdace  &trans   &ctrl_layer_tapdace
+&trans  &trans              &trans                         &trans                                           &kp PSCRN  &mo 3                &trans   &mo 2
             >;
         };
 

@@ -5,6 +5,9 @@ config BLE_PROFILE_LED
 	help
 	  Flash the board's blue_led (profile index + 1) times when the active
 	  Bluetooth profile changes: 1 flash for profile 0, 2 for profile 1, etc.
+	  It also flashes twice, for longer, when the active profile's pairing is
+	  cleared with &bt BT_CLR. Clearing a profile that has no pairing does
+	  nothing, so it does not flash.
 	  Selecting the profile that is already active does not flash, because
 	  ZMK raises no event for it. Needs a blue_led node in the board's
 	  devicetree; without one this option is hidden.
@@ -15,6 +18,11 @@ config BLE_PROFILE_LED_FLASH_MS
 	int "Duration of each flash and each gap between flashes, in ms"
 	range 20 1000
 	default 150
+
+config BLE_PROFILE_LED_CLEAR_MS
+	int "Duration of each of the two flashes after clearing a profile, in ms"
+	range 100 1000
+	default 400
 
 config BLE_PROFILE_LED_BOOT_FLASH
 	bool "Flash the LED once, for a long time, at boot"

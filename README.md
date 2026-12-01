@@ -34,7 +34,7 @@ The top-left key on every non-base layer returns to Base. Right Shift turns Back
 
 ## Bluetooth
 
-The System layer has `BT0` to `BT4` (profiles 0 to 4) and `BtClr` (clear the current profile's pairing). The keyboard shows up as `bs_lp_60`.
+The System layer has `BT0` to `BT4` (profiles 0 to 4) and `BtClr` (clear the current profile's pairing; the LED flashes twice, see below). The keyboard shows up as `bs_lp_60`.
 
 ZMK saves the active profile **60 seconds** after you change it. If you reset or power the keyboard off sooner, it comes back on the previously saved profile.
 
@@ -46,9 +46,10 @@ The blue LED is driven by a small module in this repo (`src/ble_profile_led.c`, 
 |---|---|
 | Boot, reset or wake from deep sleep | One long flash (1 s) |
 | Switching to Bluetooth profile 0, 1, 2, 3, 4 | 1, 2, 3, 4, 5 short flashes (150 ms on, 150 ms off) |
+| Clearing the current profile's pairing (`BtClr`) | 2 medium flashes (400 ms on, 150 ms off) |
 | Reconnecting to the same profile | none |
 
-After a boot flash, the short profile flashes follow a moment later, so you see the keyboard start and which profile it is on. Timings are set by `CONFIG_BLE_PROFILE_LED_FLASH_MS`, `CONFIG_BLE_PROFILE_LED_BOOT_FLASH` and `CONFIG_BLE_PROFILE_LED_BOOT_MS`.
+After a boot flash, the short profile flashes follow a moment later, so you see the keyboard start and which profile it is on. Clearing a profile that has no pairing does nothing, so there is no flash. Timings are set by `CONFIG_BLE_PROFILE_LED_FLASH_MS`, `CONFIG_BLE_PROFILE_LED_CLEAR_MS`, `CONFIG_BLE_PROFILE_LED_BOOT_FLASH` and `CONFIG_BLE_PROFILE_LED_BOOT_MS`.
 
 ## Battery level
 

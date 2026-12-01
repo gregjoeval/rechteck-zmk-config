@@ -29,8 +29,8 @@ The keymap is `config/bs_lp_60.keymap`, and the layer diagrams are in its commen
 The top-left key on every non-base layer returns to Base. Right Shift turns Backspace into Delete, and `Caps` into Caps Lock.
 
 **Key combos** (all four keys together, within 150 ms, on any layer):
-- `Caps` + `LShift` + `RAlt` + `Backspace`: bootloader (flash mode)
-- `Caps` + `LShift` + `RAlt` + `Esc`: reset (restart the keyboard)
+- `LShift` + `RShift` + `RAlt` + `Backspace`: bootloader (flash mode)
+- `LShift` + `RShift` + `RAlt` + `Esc`: reset (restart the keyboard)
 
 ## Bluetooth
 

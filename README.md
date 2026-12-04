@@ -13,7 +13,9 @@ You can also enter the bootloader with a key combo, see [Keymap](#keymap).
 
 ## ZMK version
 
-`config/west.yml` pins ZMK to **v0.3** (Zephyr 3.5), and `.github/workflows/build.yml` calls ZMK's v0.3 build workflow. The board definition from Boardsource (`boardsource/Rechtek-zmk-config`, which is not pinned) uses the old board format and does not build on ZMK `main` (Zephyr 4.1). Moving to a newer ZMK means converting the board to the new format first.
+`config/west.yml` pins ZMK to **v0.3** (Zephyr 3.5), and `.github/workflows/build.yml` calls ZMK's v0.3 build workflow. The board definition from Boardsource (`boardsource/Rechtek-zmk-config`) uses the old board format and does not build on ZMK `main` (Zephyr 4.1). Moving to a newer ZMK means converting the board to the new format first.
+
+Both ZMK and the board repo are pinned to exact commits in `config/west.yml` (with the tag or branch each came from in a comment), so a build only changes when that file does. To refresh the pins, use [pin-west](https://github.com/urob/pin-west), for example `uvx pin-west bump`. Note that it moves release-pinned projects to the latest release, so do not bump ZMK until the board builds on the newer version. Zephyr, which ZMK's own manifest pulls in by branch, is pinned by its own `zephyr` entry there; Zephyr's modules and ZMK's other dependencies are already pinned to commits by their own manifests. That entry copies ZMK's list of excluded Zephyr modules (`name-blocklist`), so keep the list in sync when you move to a newer ZMK.
 
 ## Keymap
 
@@ -71,4 +73,4 @@ Boardsource's board file reads the battery on a pin that is also the external-po
 
 - The yellow power LED appears not to be controllable from firmware: it is probably wired straight to the power supply or charger. Switching the `ext-power` pin (P0.31) off for a few seconds had no visible effect, and what that pin controls is unknown.
 - There is no brightness control for the blue LED; it is fully on or off.
-- The board definition comes from Boardsource's repo and is unpinned (`main`), so changes there could affect builds.
+- The board definition comes from Boardsource's repo. It and the Zephyr version ZMK pulls in are pinned to commits, so they only change when you bump them.

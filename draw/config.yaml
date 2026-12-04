@@ -1,0 +1,46 @@
+# Settings for keymap-drawer (https://github.com/caksoylar/keymap-drawer), used by
+# draw/draw.sh to render draw/bs_lp_60.svg from config/bs_lp_60.keymap.
+#
+# Only specific bindings are renamed here (raw_binding_map). Do not set
+# zmk_keycode_map: it would replace keymap-drawer's built-in key names.
+
+parse_config:
+  raw_binding_map:
+    # Custom behaviors, shown by what they do.
+    "&func_layer_tapdace": { t: Fn, h: Function }
+    "&caps_modmorph": { t: Fn, s: Caps }
+    "&bootloader": Boot
+    "&sys_reset": Reset
+    "&to 0": Base
+
+    # Shorter labels so they fit on a key.
+    "&kp C_BRIGHTNESS_DEC": Bri-
+    "&kp C_BRIGHTNESS_INC": Bri+
+    "&kp C_VOLUME_DOWN": Vol-
+    "&kp C_VOLUME_UP": Vol+
+    "&kp C_MUTE": Mute
+    "&kp C_PP": Play
+    "&kp C_PREVIOUS": Prev
+    "&kp C_NEXT": Next
+    "&kp PAGE_DOWN": PgDn
+    "&kp PAGE_UP": PgUp
+    "&kp PSCRN": PrtSc
+    "&kp INSERT": Ins
+    "&kp LSHFT": Shift
+    "&kp RSHFT": Shift
+    "&kp LCTRL": Ctrl
+    "&kp RCTRL": Ctrl
+    "&kp LGUI": Gui
+    "&kp RGUI": Gui
+    "&kp LALT": Alt
+    "&kp RALT": Alt
+
+  # The combos work on every layer, so draw them once, on the Base layer.
+  zmk_combos:
+    bootloader_combo: { layers: [Base] }
+    sys_reset_combo: { layers: [Base] }
+
+draw_config:
+  key_w: 56
+  key_h: 52
+  n_columns: 1

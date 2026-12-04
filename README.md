@@ -17,7 +17,11 @@ You can also enter the bootloader with a key combo, see [Keymap](#keymap).
 
 ## Keymap
 
-The keymap is `config/bs_lp_60.keymap`, and the layer diagrams are in its comments. Summary:
+The keymap is `config/bs_lp_60.keymap`. The diagram below is generated from it, and the layers are also sketched in the file's comments. Summary:
+
+![Keymap layers](draw/bs_lp_60.svg)
+
+The combos (bootloader and reset) work on every layer and are drawn once, on Base. To regenerate the diagram after changing the keymap, install [keymap-drawer](https://github.com/caksoylar/keymap-drawer) (`pip install keymap-drawer`) and run `draw/draw.sh`; labels are tuned in `draw/config.yaml`.
 
 | Layer | Purpose | How to reach it |
 |---|---|---|
@@ -62,6 +66,7 @@ Boardsource's board file reads the battery on a pin that is also the external-po
 | `config/bs_lp_60.keymap` | The keymap |
 | `config/bs_lp_60.overlay` | Devicetree override for the battery pin |
 | `config/bs_lp_60.json` | Physical key layout, used by keymap tools |
+| `draw/` | Keymap diagram: `draw.sh` regenerates `bs_lp_60.svg` using `config.yaml` |
 | `config/west.yml` | ZMK and board dependencies (ZMK pinned to v0.3) |
 | `src/`, `CMakeLists.txt`, `Kconfig`, `zephyr/module.yml` | The LED module |
 | `build.yaml` | What the workflow builds (`bs_lp_60`) |

@@ -42,6 +42,8 @@ The top-left key on every non-base layer returns to Base. Right Shift turns Back
 
 The System layer has `BT0` to `BT4` (profiles 0 to 4) and `BtClr` (clear the current profile's pairing; the LED flashes twice, see below). The keyboard shows up as `bs_lp_60`.
 
+`config/bs_lp_60.conf` raises the radio's transmit power to +8 dBm and turns on ZMK's experimental connection-stability setting, both recommended in ZMK's connection-troubleshooting docs. They have not been measured on this keyboard; if they do not help, or the battery drains noticeably faster, delete the file.
+
 ZMK saves the active profile **60 seconds** after you change it. If you reset or power the keyboard off sooner, it comes back on the previously saved profile.
 
 ## LED feedback

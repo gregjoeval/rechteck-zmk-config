@@ -15,6 +15,8 @@ You can also enter the bootloader with a key combo, see [Keymap](#keymap).
 
 `config/west.yml` pins ZMK to **v0.3** (Zephyr 3.5), and `.github/workflows/build.yml` calls ZMK's v0.3 build workflow. The board definition from Boardsource (`boardsource/Rechtek-zmk-config`, which is not pinned) uses the old board format and does not build on ZMK `main` (Zephyr 4.1). Moving to a newer ZMK means converting the board to the new format first.
 
+Both ZMK and the board repo are pinned to exact commits in `config/west.yml` (with the tag or branch each came from in a comment), so a build only changes when that file does. To refresh the pins, use [pin-west](https://github.com/urob/pin-west), for example `uvx pin-west bump`. Note that it moves release-pinned projects to the latest release, so do not bump ZMK until the board builds on the newer version. Zephyr, which ZMK's own manifest pulls in, is not pinned here; `uvx pin-west pin --include-imports` would pin it too.
+
 ## Keymap
 
 The keymap is `config/bs_lp_60.keymap`, and the layer diagrams are in its comments. Summary:
